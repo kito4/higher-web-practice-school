@@ -1,5 +1,6 @@
 package ru.yandex.practicum;
 
+import java.util.List;
 import java.util.Map;
 
 public class SecureDatabase {
@@ -60,4 +61,26 @@ public class SecureDatabase {
             {"STUDENT", "enter:school", "enter:class?", "leave", "watch:journal?"},
             {"PARENT", "enter:school", "leave", "watch:journal?", "enter:cabin?"}
     };
+
+    // --- Данные для дополнительных правил авторизации ---
+
+    /** Человеческие названия ролей. */
+    public static final Map<String, String> ROLE_TITLES = Map.of(
+            "ADMIN", "администратор",
+            "CHIEF", "директор",
+            "TEACHER", "учитель",
+            "GUARD", "охранник",
+            "STUDENT", "ученик",
+            "PARENT", "родитель"
+    );
+
+    /** Класс, в котором учится ученик. */
+    public static final Map<String, Character> STUDENT_CLASS = Map.of(
+            "roo", 'A'
+    );
+
+    /** Родитель и его дети. */
+    public static final Map<String, List<String>> PARENT_CHILDREN = Map.of(
+            "kanga", List.of("roo")
+    );
 }
